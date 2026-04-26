@@ -6,7 +6,13 @@ import 'package:pos_app/repositories/product_repository.dart';
 
 class MockProductRepository extends Mock implements ProductRepository {}
 
+class FakeProduct extends Fake implements Product {}
+
 void main() {
+  setUpAll(() {
+    registerFallbackValue(FakeProduct());
+  });
+
   group('ProductProvider Tests', () {
     late MockProductRepository mockRepository;
     late ProductProvider productProvider;

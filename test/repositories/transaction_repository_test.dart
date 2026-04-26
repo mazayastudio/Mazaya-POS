@@ -9,7 +9,7 @@ class MockDatabase extends Mock implements Database {}
 
 class MockDatabaseService extends Mock implements DatabaseService {}
 
-class MockTransaction extends Mock implements Transaction {}
+class MockPosTransaction extends Mock implements PosTransaction {}
 
 void main() {
   group('TransactionRepository Tests', () {
@@ -49,7 +49,7 @@ void main() {
 
       final result = await transactionRepository.getAllTransactions();
 
-      expect(result, isA<List<Transaction>>());
+      expect(result, isA<List<PosTransaction>>());
       expect(result.length, 1);
     });
 
